@@ -1,4 +1,12 @@
-#!/bin/sh
+#!/bin/bash
+# CyberGRUB-2077 Install Script
+# Fixed fork by Kiki — because a Zorin ghost was haunting Fedora 👻
+#
+# Changes from upstream:
+# - Fixed GRUBZorin_ALIAS typo → GRUB_ALIAS (critical bug on Fedora/GRUB2)
+# - Changed shebang from /bin/sh to /bin/bash (script uses bashisms)
+# - Added set -euo pipefail for proper error handling
+# - General cleanup and tidying
 
 THEME_NAME="CyberGRUB-2077"
 THEME_URL="https://github.com/adnksharp/CyberGRUB-2077"
