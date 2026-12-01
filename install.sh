@@ -4,9 +4,10 @@ THEME_NAME="CyberGRUB-2077"
 THEME_URL="https://github.com/adnksharp/CyberGRUB-2077"
 
 GRUB_ALIAS="grub"
-SYS_LANG="./lang/${LANG:0:2}.sh"
+LANG_CODE=$(printf '%.2s' "${LANG:-en}")
+SYS_LANG="./lang/${LANG_CODE}.sh"
 
-source ./scripts/outs.sh
+. ./scripts/outs.sh
 
 printf "$OUT_TITLE"
 
@@ -42,95 +43,86 @@ GRUB_CFG="/etc/default/grub"
 
 # Set lang outs
 if [ ! -f "$SYS_LANG" ]; then
-	source ./lang/en.sh
+	. ./lang/en.sh
 else
-	source "$SYS_LANG"
-fi
-
-# Check options
-OPTS=$(getopt --options "hplL:" --longoptions "help,ventoy,list,logo:" --name "$0" -- "$@")
-
-if [ $? -ne 0 ]; then
-	printf "\033[1A\033[K"
-	exit 1
+	. "$SYS_LANG"
 fi
 
 LOGO='samurai'
 
-eval set -- "$OPTS"
-
-while true; do
+while [ $# -gt 0 ]; do
 	case "$1" in
 		-h|--help)
 			printf "$LNG_HELP"
 			exit 0
 			;;
 		-l|--list)
-			# List available logos from the img/logos directory
-			LOGOS="$(find ./img/logos -type f -printf '%f\n')"
-			LOGOS=($(echo "$LOGOS" | tr ' ' '\n'))
-
 			printf "$LNG_LOGO_TITLE"
-			
-			for ((i=1; i<=${#LOGOS[@]}; i++)); do
-				if (((i - 1) % 4 == 0)); then
-					printf "\e[1;31m║\e[1;36m"
+			i=0
+			for file in ./img/logos/*; do
+				[ -f "$file" ] || continue
+				logo_name=$(basename "$file")
+				if [ $((i % 4)) -eq 0 ]; then
+					printf "\033[1;31m║\033[1;36m"
 				fi
-				printf "  ${LOGOS[i]}"
-				for ((j=${#LOGOS[i]}; j<17; j++)); do
-					printf " "
-				done
-				if (((i) % 4 == 0)); then
-					printf " \e[1;31m║\e[0m\n"
+				printf "  %-16s" "$logo_name"
+				i=$((i + 1))
+				if [ $((i % 4)) -eq 0 ]; then
+					printf " \033[1;31m║\033[0m\n"
 				else
 					printf " "
 				fi
 			done
-			if [ $(( ${#LOGOS[@]} % 4 )) -ne 0 ]; then
-				LLL=$((${#LOGOS[@]} % 4 * 20))
-				printf "$(SPACE $OUT_LEN-$LLL)\e[1;31m║\n$(MARGIN ╚ ┘)\e[0m\n"
+			if [ $((i % 4)) -ne 0 ]; then
+				LLL=$((i % 4 * 20 - 1))
+				printf "$(SPACE $OUT_LEN-$LLL)\033[1;31m║\n$(MARGIN ╚ ┘)\033[0m\n"
 			else
-				printf "\e[1;31m$(MARGIN ╚ ┘)\e[0m\n"
+				printf "\033[1;31m$(MARGIN ╚ ┘)\033[0m\n"
 			fi
 			exit 0
 			;;
 		-p|--ventoy)
 			THEME_DIR="Ventoy"
-			
 			mkdir -p "${THEME_DIR}/themes"
-			cp -r $THEME_NAME "${THEME_DIR}/themes" > /dev/null 2>&1
+			cp -r "$THEME_NAME" "${THEME_DIR}/themes" > /dev/null 2>&1
 			cp -f "./img/logos/${LOGO}.png" "${THEME_DIR}/themes/${THEME_NAME}/logo.png" > /dev/null 2>&1
 			cp -f "./ventoy.json" "${THEME_DIR}/ventoy.json" > /dev/null 2>&1
-
 			exit 0
 			;;
 		-L|--logo)
-			# LOGO="$2"
-			if [[ ! -f "./img/logos/${2}.png" ]]; then
+			if [ -z "${2:-}" ] || [ ! -f "./img/logos/${2}.png" ]; then
 				printf "$LNG_ERR_LOGO"
 				exit 1
-			else
-				LOGO="$2"
 			fi
+			LOGO="$2"
 			shift 2
+			;;
+		--logo=*)
+			val="${1#*=}"
+			if [ -z "$val" ] || [ ! -f "./img/logos/${val}.png" ]; then
+				printf "$LNG_ERR_LOGO"
+				exit 1
+			fi
+			LOGO="$val"
+			shift
 			;;
 		--)
 			shift
 			break
 			;;
 		*)
-			printf "<BAD>"
+			printf "\033[1A\033[K"
 			exit 1
 			;;
 	esac
 done
 
-printf "\033[1A\033[K║ [\e[1;36m$LOGO\e[1;31m] $(SPACE $OUT_LEN-$((${#LOGO} + 4)))║\n\e[1;31m$(MARGIN ╚ ┘)\n"
+printf "\033[1A\033[K║ [\033[1;36m$LOGO\033[1;31m] $(SPACE $OUT_LEN-$((${#LOGO} + 4)))║\n\033[1;31m$(MARGIN ╚ ┘)\n"
 
 # Check root
 printf "$LNG_ROOT_CHECK"
 # sleep 2
-if [ "$EUID" -ne 0 ]; then
+if [ "$(id -u)" -ne 0 ]; then
 	printf "$LNG_ROOT_FAIL"
 	exit 1
 fi
@@ -216,7 +208,7 @@ printf "$LNG_EDIT_OK"
 # Updating GRUB
 printf "$LNG_UP_CHECK"
 GRUB_CONFIG_PATH="/boot/${GRUB_ALIAS}/grub.cfg"
-sudo "${GRUB_COMMAND}" -o "${GRUB_CONFIG_PATH}" > /dev/null 2>&1
+"${GRUB_COMMAND}" -o "${GRUB_CONFIG_PATH}" > /dev/null 2>&1
 if [ $? -ne 0 ]; then
 	printf "$LNG_UP_FAIL"
 	exit 1
