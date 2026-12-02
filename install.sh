@@ -231,11 +231,14 @@ if [ "$VENTOY" -eq 1 ]; then
 	rm -rf "Ventoy/themes/${THEME_NAME}"
 	mkdir -p "Ventoy/themes"
 	cp -r "$THEME_NAME" "Ventoy/themes" > /dev/null 2>&1
-	apply_scale_and_assets "Ventoy/themes/${THEME_NAME}"
+	if ! apply_scale_and_assets "Ventoy/themes/${THEME_NAME}"; then
+		printf "$LNG_LOGO_FAIL"
+		exit 1
+	fi
 	sed -i "s|@GRUB_TITLE@|CYBERGRUB 2077|g" "Ventoy/themes/${THEME_NAME}/theme.txt"
 	cp -f "./ventoy.json" "Ventoy/ventoy.json" > /dev/null 2>&1
 	exit 0
-fi
+fi/
 
 # Check root
 printf "$LNG_ROOT_CHECK"
