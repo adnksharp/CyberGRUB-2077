@@ -196,21 +196,22 @@ fi
 sed -i 's/^GRUB_TERMINAL_OUTPUT=/#GRUB_TERMINAL_OUTPUT=/' "$GRUB_CFG"
 
 # Check GFXMODE
-if grep -qE "^#?GRUB_GFXMODE=" "$GRUB_CFG"; then
-    sed -i -E "s|^#?GRUB_GFXMODE=.*|GRUB_GFXMODE=auto|" "$GRUB_CFG"
-else
-    echo "GRUB_GFXMODE=auto" >> "$GRUB_CFG"
+if ! grep -qE "^[[:space:]]*GRUB_GFXMODE=" "$GRUB_CFG"; then
+	if grep -qE "^[[:space:]]*#GRUB_GFXMODE=" "$GRUB_CFG"; then
+		sed -i -E "s|^[[:space:]]*#GRUB_GFXMODE=.*|GRUB_GFXMODE=auto|" "$GRUB_CFG"
+	else
+		echo "GRUB_GFXMODE=auto" >> "$GRUB_CFG"
+	fi
 fi
-sed -i 's/^#GRUB_GFXMODE=/GRUB_GFXMODE=/' "$GRUB_CFG"
 
 # Check GFXPAYLOAD
-if grep -qE "^#?GRUB_GFXPAYLOAD_LINUX=" "$GRUB_CFG"; then
-    sed -i -E "s|^#?GRUB_GFXPAYLOAD_LINUX=.*|GRUB_GFXPAYLOAD_LINUX=keep|" "$GRUB_CFG"
-else
-    echo "GRUB_GFXPAYLOAD_LINUX=keep" >> "$GRUB_CFG"
+if ! grep -qE "^[[:space:]]*GRUB_GFXPAYLOAD_LINUX=" "$GRUB_CFG"; then
+	if grep -qE "^[[:space:]]*#GRUB_GFXPAYLOAD_LINUX=" "$GRUB_CFG"; then
+		sed -i -E "s|^[[:space:]]*#GRUB_GFXPAYLOAD_LINUX=.*|GRUB_GFXPAYLOAD_LINUX=keep|" "$GRUB_CFG"
+	else
+		echo "GRUB_GFXPAYLOAD_LINUX=keep" >> "$GRUB_CFG"
+	fi
 fi
-sed -i 's/^#GRUB_GFXPAYLOAD_LINUX=/GRUB_GFXPAYLOAD_LINUX=/' "$GRUB_CFG"
-
 printf "$LNG_EDIT_OK"
 
 # Updating GRUB
@@ -222,5 +223,64 @@ if [ $? -ne 0 ]; then
 	exit 1
 fi
 printf "$LNG_UP_OK"
+
+# Get GRUB ver
+GRUB_VER=$("${GRUB_COMMAND}" --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n 1)
+[ -z "$GRUB_VER" ] && GRUB_VER="2.12"
+
+# Translate GRUB Title
+BASE_STR="GNU GRUB  version %s"
+RAW_TITLE="$BASE_STR"
+if command -v gettext >/dev/null 2>&1; then
+	TRANSLATED=$(TEXTDOMAIN=grub gettext "$BASE_STR" 2>/dev/null)
+	[ -n "$TRANSLATED" ] && RAW_TITLE="$TRANSLATED"
+fi
+
+if [ "$RAW_TITLE" = "$BASE_STR" ] && [ "$LANG_CODE" != "en" ]; then
+	case "$LANG_CODE" in
+		es) RAW_TITLE="GNU GRUB  versión %s" ;;
+		pt) RAW_TITLE="GNU GRUB  versão %s" ;;
+		ru) RAW_TITLE="GNU GRUB  версия %s" ;;
+	esac
+fi
+
+GRUB_TITLE=$(printf "$RAW_TITLE" "$GRUB_VER")
+sed -i "s|@GRUB_TITLE@|${GRUB_TITLE}|g" "${THEME_DIR}/${THEME_NAME}/theme.txt"
+
+# Add GRUB Title Update
+{
+	printf '#!/bin/sh\n'
+	printf 'SAVED_LANG="%s"\n' "${LANG:-}"
+	printf 'SAVED_CODE="%s"\n' "$LANG_CODE"
+	cat << 'EOF'
+THEME_TXT="/boot/grub/themes/CyberGRUB-2077/theme.txt"
+[ -d "/boot/grub2/themes/CyberGRUB-2077" ] && THEME_TXT="/boot/grub2/themes/CyberGRUB-2077/theme.txt"
+
+if [ -f "$THEME_TXT" ]; then
+	VER=$(grub-mkconfig --version 2>/dev/null || grub2-mkconfig --version 2>/dev/null)
+	VER=$(printf '%s' "$VER" | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n 1)
+	[ -z "$VER" ] && exit 0
+
+	BASE_STR="GNU GRUB  version %s"
+	RAW="$BASE_STR"
+	if command -v gettext >/dev/null 2>&1; then
+		TRANSLATED=$(LANG="$SAVED_LANG" TEXTDOMAIN=grub gettext "$BASE_STR" 2>/dev/null)
+		[ -n "$TRANSLATED" ] && RAW="$TRANSLATED"
+	fi
+
+	if [ "$RAW" = "$BASE_STR" ] && [ "$SAVED_CODE" != "en" ]; then
+		case "$SAVED_CODE" in
+			es) RAW="GNU GRUB  versión %s" ;;
+			pt) RAW="GNU GRUB  versão %s" ;;
+			ru) RAW="GNU GRUB  версия %s" ;;
+		esac
+	fi
+
+	TITLE=$(printf "$RAW" "$VER")
+	sed -i -E "s|(text[[:space:]]*=[[:space:]]*\")[^\"]*(\".*# CYBERGRUB_TITLE)|\1${TITLE}\2|g" "$THEME_TXT" >/dev/null 2>&1
+fi
+EOF
+} > /etc/grub.d/99_cybergrub_title
+chmod +x /etc/grub.d/99_cybergrub_title
 
 printf "$LNG_FINISH"

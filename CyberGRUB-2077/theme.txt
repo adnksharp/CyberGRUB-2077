@@ -84,57 +84,60 @@ terminal-border: "0"
 # Add-ons
 + image {
 	file = "label.png"
-	top = 100%-178
-	left = 98%-250
+	top = 100%-162
+	left = 98%-470
 }
 
 + label {
-	font = "Rajdhani Regular 16"
-	left = 46%
-	top = 100%-138
+	font = "Rajdhani Regular 24"
+	left = 98%-455
+	top = 100%-150
+	color = "#ffffff"
+	text = "CYBERGRUB-2077 VER. 3.0.0"
+}
+
++ label {
+	font = "Rajdhani Regular 24"
+	left = 98%-405
+	top = 100%-100
 	color = "#842624"
-	align = "right"
-	width = 52%
-	text = "SELECT OPERATING SYSTEM [ >> ]"
+	text = "SELECT AN OPERATING SYSTEM"
 }
 
-+ label {
-	font = "Rajdhani Regular 16"
-	left = 46%
-	top = 100%-118
-	width = 52%
-	color = "#842624"
-	align = "right"
-	text = "LOAD OPERATING SYSTEM [      ]"
-}
++ hbox {
+	left = 98%-445
+	top = 100%-51
+	height = 20
 
-+ label {
-	font = "Rajdhani Regular 16"
-	left = 46%
-	top = 100%-98
-	width = 52%
-	align = "right"
-	color = "#842624"
-	text = "LOAD INITRAMFS [      ]"
-}
+	+ label {
+		font = "Rajdhani Regular 18"
+		width = 125
+		align = "left"
+		color = "#f75d54"
+		text = "NAVIGATE"
+	}
 
-# Controls
-+ label {
-	font = "Rajdhani Regular 18"
-	left = 46%
-	top = 100%-68
-	width = 52%
-	align = "right"
-	color = "#f75d54"
-	text = "↑↓                     <-'                    E                  C                        "
-}
+	+ label {
+		font = "Rajdhani Regular 18"
+		width = 110
+		align = "left"
+		color = "#f75d54"
+		text = "CONFIRM"
+	}
 
-+ label {
-	font = "Rajdhani Regular 18"
-	left = 46%
-	top = 100%-68
-	width = 52%
-	align = "right"
-	color = "#74d6cf"
-	text = "   NAVIGATE           CONFIRM         OPTIONS        COMMAND LINE"
+	+ label {
+		font = "Rajdhani Regular 18"
+		width = 100
+		align = "left"
+		color = "#f75d54"
+		text = "OPTIONS"
+	}
+
+	+ label {
+		font = "Rajdhani Regular 18"
+		width = 100
+		align = "left"
+		color = "#f75d54"
+		text = "COMMAND LINE"
+	}
 }
