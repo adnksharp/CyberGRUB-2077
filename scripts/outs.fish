@@ -1,4 +1,4 @@
-set OUT_LEN 80
+set OUT_LEN 76
 
 # Use:
 #$(MARGIN x x) for x════════...x
@@ -18,4 +18,4 @@ function SPACE
     printf "%*s" "$count" ""
 end
 
-set OUT_TITLE "\e[1;31m$(MARGIN ╔ ╗)\n║ \e[3;31mCyberGRUB 2077\e[0;31m\e[1;31m$(SPACE $OUT_LEN-15 )║\n\e[1;31m$(MARGIN ╚ ┘)\n"
+set OUT_TITLE "\033[1;31m$(MARGIN ╔ ╗)\n║ \033[3;31mCyberGRUB 2077\033[0;31m\033[1;31m$(SPACE $OUT_LEN-15 )║\n\033[1;31m$(MARGIN ╚ ┘)\n"

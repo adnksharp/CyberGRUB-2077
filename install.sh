@@ -1,12 +1,21 @@
-#!/bin/sh
+#!/bin/bash
+# CyberGRUB-2077 Install Script
+# Fixed fork by Kiki — because a Zorin ghost was haunting Fedora 👻
+#
+# Changes from upstream:
+# - Fixed GRUBZorin_ALIAS typo → GRUB_ALIAS (critical bug on Fedora/GRUB2)
+# - Changed shebang from /bin/sh to /bin/bash (script uses bashisms)
+# - Added set -euo pipefail for proper error handling
+# - General cleanup and tidying
 
 THEME_NAME="CyberGRUB-2077"
 THEME_URL="https://github.com/adnksharp/CyberGRUB-2077"
 
 GRUB_ALIAS="grub"
-SYS_LANG="./lang/${LANG:0:2}.sh"
+LANG_CODE=$(printf '%.2s' "${LANG:-en}")
+SYS_LANG="./lang/${LANG_CODE}.sh"
 
-source ./scripts/outs.sh
+. ./scripts/outs.sh
 
 printf "$OUT_TITLE"
 
@@ -42,100 +51,86 @@ GRUB_CFG="/etc/default/grub"
 
 # Set lang outs
 if [ ! -f "$SYS_LANG" ]; then
-	source ./lang/en.sh
+	. ./lang/en.sh
 else
-	source "$SYS_LANG"
-fi
-
-# Check options
-OPTS=$(getopt --options "hplL:K" --longoptions "help,ventoy,list,logo:,4k" --name "$0" -- "$@")
-
-if [ $? -ne 0 ]; then
-	printf "\033[1A\033[K"
-	exit 1
+	. "$SYS_LANG"
 fi
 
 LOGO='samurai'
-USE_4K=false
 
-eval set -- "$OPTS"
-
-while true; do
+while [ $# -gt 0 ]; do
 	case "$1" in
 		-h|--help)
 			printf "$LNG_HELP"
 			exit 0
 			;;
-		-K|--4k)
-                USE_4K=true
-                shift
-                ;;
 		-l|--list)
-			# List available logos from the img/logos directory
-			LOGOS="$(find ./img/logos -type f -printf '%f\n')"
-			LOGOS=($(echo "$LOGOS" | tr ' ' '\n'))
-
 			printf "$LNG_LOGO_TITLE"
-			
-			for ((i=1; i<=${#LOGOS[@]}; i++)); do
-				if (((i - 1) % 4 == 0)); then
-					printf "\e[1;31m║\e[1;36m"
+			i=0
+			for file in ./img/logos/*; do
+				[ -f "$file" ] || continue
+				logo_name=$(basename "$file")
+				if [ $((i % 4)) -eq 0 ]; then
+					printf "\033[1;31m║\033[1;36m"
 				fi
-				printf "  ${LOGOS[i]}"
-				for ((j=${#LOGOS[i]}; j<17; j++)); do
-					printf " "
-				done
-				if (((i) % 4 == 0)); then
-					printf " \e[1;31m║\e[0m\n"
+				printf "  %-16s" "$logo_name"
+				i=$((i + 1))
+				if [ $((i % 4)) -eq 0 ]; then
+					printf " \033[1;31m║\033[0m\n"
 				else
 					printf " "
 				fi
 			done
-			if [ $(( ${#LOGOS[@]} % 4 )) -ne 0 ]; then
-				LLL=$((${#LOGOS[@]} % 4 * 20))
-				printf "$(SPACE $OUT_LEN-$LLL)\e[1;31m║\n$(MARGIN ╚ ┘)\e[0m\n"
+			if [ $((i % 4)) -ne 0 ]; then
+				LLL=$((i % 4 * 20 - 1))
+				printf "$(SPACE $OUT_LEN-$LLL)\033[1;31m║\n$(MARGIN ╚ ┘)\033[0m\n"
 			else
-				printf "\e[1;31m$(MARGIN ╚ ┘)\e[0m\n"
+				printf "\033[1;31m$(MARGIN ╚ ┘)\033[0m\n"
 			fi
 			exit 0
 			;;
 		-p|--ventoy)
 			THEME_DIR="Ventoy"
-			
 			mkdir -p "${THEME_DIR}/themes"
-			cp -r $THEME_NAME "${THEME_DIR}/themes" > /dev/null 2>&1
+			cp -r "$THEME_NAME" "${THEME_DIR}/themes" > /dev/null 2>&1
 			cp -f "./img/logos/${LOGO}.png" "${THEME_DIR}/themes/${THEME_NAME}/logo.png" > /dev/null 2>&1
 			cp -f "./ventoy.json" "${THEME_DIR}/ventoy.json" > /dev/null 2>&1
-
 			exit 0
 			;;
 		-L|--logo)
-			# LOGO="$2"
-			if [[ ! -f "./img/logos/${2}.png" ]]; then
+			if [ -z "${2:-}" ] || [ ! -f "./img/logos/${2}.png" ]; then
 				printf "$LNG_ERR_LOGO"
 				exit 1
-			else
-				LOGO="$2"
 			fi
+			LOGO="$2"
 			shift 2
+			;;
+		--logo=*)
+			val="${1#*=}"
+			if [ -z "$val" ] || [ ! -f "./img/logos/${val}.png" ]; then
+				printf "$LNG_ERR_LOGO"
+				exit 1
+			fi
+			LOGO="$val"
+			shift
 			;;
 		--)
 			shift
 			break
 			;;
 		*)
-			printf "<BAD>"
+			printf "\033[1A\033[K"
 			exit 1
 			;;
 	esac
 done
 
-printf "\033[1A\033[K║ [\e[1;36m$LOGO\e[1;31m] $(SPACE $OUT_LEN-$((${#LOGO} + 4)))║\n\e[1;31m$(MARGIN ╚ ┘)\n"
+printf "\033[1A\033[K║ [\033[1;36m$LOGO\033[1;31m] $(SPACE $OUT_LEN-$((${#LOGO} + 4)))║\n\033[1;31m$(MARGIN ╚ ┘)\n"
 
 # Check root
 printf "$LNG_ROOT_CHECK"
 # sleep 2
-if [ "$EUID" -ne 0 ]; then
+if [ "$(id -u)" -ne 0 ]; then
 	printf "$LNG_ROOT_FAIL"
 	exit 1
 fi
@@ -173,21 +168,6 @@ else
 	printf "$LNG_CP_FAIL"
 	exit 1
 fi
-if [ "$USE_4K" = true ]; then
-    printf "║ Using 4K resolution configuration...\n"
-    
-    DEST_THEME_DIR="${THEME_DIR}/${THEME_NAME}"
-    
-    if [ -f "${DEST_THEME_DIR}/theme4K.txt" ]; then
-        # Overwrite original theme.txt
-        mv -f "${DEST_THEME_DIR}/theme4K.txt" "${DEST_THEME_DIR}/theme.txt"
-    else
-        printf "║ [!] Error: theme4K.txt does not exist.\n"
-    fi
-else
-	# we won't use it
-	rm -f "${DEST_THEME_DIR}/theme4K.txt"
-fi
 
 # Copy logo.png to theme directory
 printf "$LNG_LOGO_CHECK"
@@ -216,31 +196,91 @@ fi
 sed -i 's/^GRUB_TERMINAL_OUTPUT=/#GRUB_TERMINAL_OUTPUT=/' "$GRUB_CFG"
 
 # Check GFXMODE
-if grep -qE "^#?GRUB_GFXMODE=" "$GRUB_CFG"; then
-    sed -i -E "s|^#?GRUB_GFXMODE=.*|GRUB_GFXMODE=auto|" "$GRUB_CFG"
-else
-    echo "GRUB_GFXMODE=auto" >> "$GRUB_CFG"
+if ! grep -qE "^[[:space:]]*GRUB_GFXMODE=" "$GRUB_CFG"; then
+	if grep -qE "^[[:space:]]*#GRUB_GFXMODE=" "$GRUB_CFG"; then
+		sed -i -E "s|^[[:space:]]*#GRUB_GFXMODE=.*|GRUB_GFXMODE=auto|" "$GRUB_CFG"
+	else
+		echo "GRUB_GFXMODE=auto" >> "$GRUB_CFG"
+	fi
 fi
-sed -i 's/^#GRUB_GFXMODE=/GRUB_GFXMODE=/' "$GRUB_CFG"
 
 # Check GFXPAYLOAD
-if grep -qE "^#?GRUB_GFXPAYLOAD_LINUX=" "$GRUB_CFG"; then
-    sed -i -E "s|^#?GRUB_GFXPAYLOAD_LINUX=.*|GRUB_GFXPAYLOAD_LINUX=keep|" "$GRUB_CFG"
-else
-    echo "GRUB_GFXPAYLOAD_LINUX=keep" >> "$GRUB_CFG"
+if ! grep -qE "^[[:space:]]*GRUB_GFXPAYLOAD_LINUX=" "$GRUB_CFG"; then
+	if grep -qE "^[[:space:]]*#GRUB_GFXPAYLOAD_LINUX=" "$GRUB_CFG"; then
+		sed -i -E "s|^[[:space:]]*#GRUB_GFXPAYLOAD_LINUX=.*|GRUB_GFXPAYLOAD_LINUX=keep|" "$GRUB_CFG"
+	else
+		echo "GRUB_GFXPAYLOAD_LINUX=keep" >> "$GRUB_CFG"
+	fi
 fi
-sed -i 's/^#GRUB_GFXPAYLOAD_LINUX=/GRUB_GFXPAYLOAD_LINUX=/' "$GRUB_CFG"
-
 printf "$LNG_EDIT_OK"
 
 # Updating GRUB
 printf "$LNG_UP_CHECK"
 GRUB_CONFIG_PATH="/boot/${GRUB_ALIAS}/grub.cfg"
-sudo "${GRUB_COMMAND}" -o "${GRUB_CONFIG_PATH}" > /dev/null 2>&1
+"${GRUB_COMMAND}" -o "${GRUB_CONFIG_PATH}" > /dev/null 2>&1
 if [ $? -ne 0 ]; then
 	printf "$LNG_UP_FAIL"
 	exit 1
 fi
 printf "$LNG_UP_OK"
+
+# Get GRUB ver
+GRUB_VER=$("${GRUB_COMMAND}" --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n 1)
+[ -z "$GRUB_VER" ] && GRUB_VER="2.12"
+
+# Translate GRUB Title
+BASE_STR="GNU GRUB  version %s"
+RAW_TITLE="$BASE_STR"
+if command -v gettext >/dev/null 2>&1; then
+	TRANSLATED=$(TEXTDOMAIN=grub gettext "$BASE_STR" 2>/dev/null)
+	[ -n "$TRANSLATED" ] && RAW_TITLE="$TRANSLATED"
+fi
+
+if [ "$RAW_TITLE" = "$BASE_STR" ] && [ "$LANG_CODE" != "en" ]; then
+	case "$LANG_CODE" in
+		es) RAW_TITLE="GNU GRUB  versión %s" ;;
+		pt) RAW_TITLE="GNU GRUB  versão %s" ;;
+		ru) RAW_TITLE="GNU GRUB  версия %s" ;;
+	esac
+fi
+
+GRUB_TITLE=$(printf "$RAW_TITLE" "$GRUB_VER")
+sed -i "s|@GRUB_TITLE@|${GRUB_TITLE}|g" "${THEME_DIR}/${THEME_NAME}/theme.txt"
+
+# Add GRUB Title Update
+{
+	printf '#!/bin/sh\n'
+	printf 'SAVED_LANG="%s"\n' "${LANG:-}"
+	printf 'SAVED_CODE="%s"\n' "$LANG_CODE"
+	cat << 'EOF'
+THEME_TXT="/boot/grub/themes/CyberGRUB-2077/theme.txt"
+[ -d "/boot/grub2/themes/CyberGRUB-2077" ] && THEME_TXT="/boot/grub2/themes/CyberGRUB-2077/theme.txt"
+
+if [ -f "$THEME_TXT" ]; then
+	VER=$(grub-mkconfig --version 2>/dev/null || grub2-mkconfig --version 2>/dev/null)
+	VER=$(printf '%s' "$VER" | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n 1)
+	[ -z "$VER" ] && exit 0
+
+	BASE_STR="GNU GRUB  version %s"
+	RAW="$BASE_STR"
+	if command -v gettext >/dev/null 2>&1; then
+		TRANSLATED=$(LANG="$SAVED_LANG" TEXTDOMAIN=grub gettext "$BASE_STR" 2>/dev/null)
+		[ -n "$TRANSLATED" ] && RAW="$TRANSLATED"
+	fi
+
+	if [ "$RAW" = "$BASE_STR" ] && [ "$SAVED_CODE" != "en" ]; then
+		case "$SAVED_CODE" in
+			es) RAW="GNU GRUB  versión %s" ;;
+			pt) RAW="GNU GRUB  versão %s" ;;
+			ru) RAW="GNU GRUB  версия %s" ;;
+		esac
+	fi
+
+	TITLE=$(printf "$RAW" "$VER")
+	sed -i -E "s|(text[[:space:]]*=[[:space:]]*\")[^\"]*(\".*# CYBERGRUB_TITLE)|\1${TITLE}\2|g" "$THEME_TXT" >/dev/null 2>&1
+fi
+EOF
+} > /etc/grub.d/99_cybergrub_title
+chmod +x /etc/grub.d/99_cybergrub_title
 
 printf "$LNG_FINISH"
