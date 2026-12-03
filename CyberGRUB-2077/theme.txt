@@ -8,7 +8,6 @@ terminal-top: "10%"
 terminal-width: "52%"
 terminal-height: "90%-202"
 terminal-border: "0"
-terminal-box: "terminal_*.png"
 
 # Title 
 + label {
@@ -144,3 +143,4 @@ terminal-box: "terminal_*.png"
 }
 
 # Terminal margin
+terminal-box: "terminal_*.png"

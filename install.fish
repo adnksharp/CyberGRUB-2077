@@ -34,7 +34,7 @@ function apply_scale_and_assets
 			set F_TITLE "Rajdhani Regular 16"; set F_SUB "Rajdhani Regular 9"
 			set F_ITEM "Rajdhani Regular 12";  set ICON_S 14; set ITEM_H 24; set ITEM_P 4; set ITEM_IS 6; set ITEM_SP 4
 			set PB_H 14; set F_PB "Rajdhani Regular 9"
-			set LBL_T 86; set LBL_L 235
+			set LBL_T 86; set LBL_L 235; set T_H 101
 			set V_F "Rajdhani Regular 12"; set V_L 228; set V_T 80
 			set S_F "Rajdhani Regular 12"; set S_L 202; set S_T 55
 			set HB_L 222; set HB_T 30; set HB_H 12; set F_HB "Rajdhani Regular 9"
@@ -44,7 +44,7 @@ function apply_scale_and_assets
 			set F_TITLE "Rajdhani Regular 42"; set F_SUB "Rajdhani Regular 24"
 			set F_ITEM "Rajdhani Regular 32";  set ICON_S 36; set ITEM_H 64; set ITEM_P 10; set ITEM_IS 16; set ITEM_SP 10
 			set PB_H 32; set F_PB "Rajdhani Regular 24"
-			set LBL_T 216; set LBL_L 625
+			set LBL_T 216; set LBL_L 625; set T_H 262
 			set V_F "Rajdhani Regular 32"; set V_L 605; set V_T 200
 			set S_F "Rajdhani Regular 32"; set S_L 538; set S_T 133
 			set HB_L 592; set HB_T 68; set HB_H 26; set F_HB "Rajdhani Regular 24"
@@ -54,7 +54,7 @@ function apply_scale_and_assets
 			set F_TITLE "Rajdhani Regular 64"; set F_SUB "Rajdhani Regular 32"
 			set F_ITEM "Rajdhani Regular 42";  set ICON_S 56; set ITEM_H 96; set ITEM_P 16; set ITEM_IS 24; set ITEM_SP 16
 			set PB_H 48; set F_PB "Rajdhani Regular 32"
-			set LBL_T 324; set LBL_L 940
+			set LBL_T 324; set LBL_L 940; set T_H 404
 			set V_F "Rajdhani Regular 42"; set V_L 910; set V_T 300
 			set S_F "Rajdhani Regular 42"; set S_L 810; set S_T 200
 			set HB_L 890; set HB_T 102; set HB_H 40; set F_HB "Rajdhani Regular 32"
@@ -63,6 +63,7 @@ function apply_scale_and_assets
 
 	sed -i \
 		-e "5s|.*|terminal-font: \"$T_FONT\"|" \
+		-e "9s|.*|terminal-height: \"90%-$T_H\"|" \
 		-e "14s|.*|\tfont = \"$F_TITLE\"|" \
 		-e "24s|.*|\tfont = \"$F_TITLE\"|" \
 		-e "34s|.*|\tfont = \"$F_SUB\"|" \
