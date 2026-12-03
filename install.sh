@@ -32,7 +32,7 @@ apply_scale_and_assets() {
 			F_TITLE="Rajdhani Regular 16"; F_SUB="Rajdhani Regular 9"
 			F_ITEM="Rajdhani Regular 12";  ICON_S=14; ITEM_H=24; ITEM_P=4; ITEM_IS=6; ITEM_SP=4
 			PB_H=14; F_PB="Rajdhani Regular 9"
-			LBL_T=86; LBL_L=235
+			LBL_T=86; LBL_L=235; T_H=101
 			V_F="Rajdhani Regular 12"; V_L=228; V_T=80
 			S_F="Rajdhani Regular 12"; S_L=202; S_T=55
 			HB_L=222; HB_T=30; HB_H=12; F_HB="Rajdhani Regular 9"
@@ -43,7 +43,7 @@ apply_scale_and_assets() {
 			F_TITLE="Rajdhani Regular 42"; F_SUB="Rajdhani Regular 24"
 			F_ITEM="Rajdhani Regular 32";  ICON_S=36; ITEM_H=64; ITEM_P=10; ITEM_IS=16; ITEM_SP=10
 			PB_H=32; F_PB="Rajdhani Regular 24"
-			LBL_T=216; LBL_L=625
+			LBL_T=216; LBL_L=625; T_H=262
 			V_F="Rajdhani Regular 32"; V_L=605; V_T=200
 			S_F="Rajdhani Regular 32"; S_L=538; S_T=133
 			HB_L=592; HB_T=68; HB_H=26; F_HB="Rajdhani Regular 24"
@@ -54,7 +54,7 @@ apply_scale_and_assets() {
 			F_TITLE="Rajdhani Regular 64"; F_SUB="Rajdhani Regular 32"
 			F_ITEM="Rajdhani Regular 42";  ICON_S=56; ITEM_H=96; ITEM_P=16; ITEM_IS=24; ITEM_SP=16
 			PB_H=48; F_PB="Rajdhani Regular 32"
-			LBL_T=324; LBL_L=940
+			LBL_T=324; LBL_L=940; T_H=404
 			V_F="Rajdhani Regular 42"; V_L=910; V_T=300
 			S_F="Rajdhani Regular 42"; S_L=810; S_T=200
 			HB_L=890; HB_T=102; HB_H=40; F_HB="Rajdhani Regular 32"
@@ -64,6 +64,7 @@ apply_scale_and_assets() {
 
 	sed -i \
 		-e "5s|.*|terminal-font: \"${T_FONT}\"|" \
+		-e "9s|.*|terminal-height: \"90%-${T_H}\"|" \
 		-e "14s|.*|\tfont = \"${F_TITLE}\"|" \
 		-e "24s|.*|\tfont = \"${F_TITLE}\"|" \
 		-e "34s|.*|\tfont = \"${F_SUB}\"|" \

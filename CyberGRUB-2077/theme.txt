@@ -1,13 +1,14 @@
 # general settings
 title-text: ""
 desktop-image: "background.png"
-desktop-color: "#000000"
+desktop-color: "#261314"
 terminal-font: "Terminus (TTF) Regular 16"
-terminal-left: "0"
-terminal-top: "0"
-terminal-width: "100%"
-terminal-height: "100%"
+terminal-left: "46%"
+terminal-top: "10%"
+terminal-width: "52%"
+terminal-height: "90%-202"
 terminal-border: "0"
+terminal-box: "terminal_*.png"
 
 # Title 
 + label {
@@ -141,3 +142,5 @@ terminal-border: "0"
 		text = "COMMAND LINE"
 	}
 }
+
+# Terminal margin
