@@ -153,9 +153,9 @@ while [ $# -gt 0 ]; do
 		-l|--list)
 			printf "$LNG_LOGO_TITLE"
 			i=0
-			for file in ./img/logos/*; do
+			for file in ./img/logos/*.png; do
 				[ -f "$file" ] || continue
-				logo_name=$(basename "$file")
+				logo_name=$(basename "$file" .png)
 				if [ $((i % 4)) -eq 0 ]; then
 					printf "\033[1;31m║\033[1;36m"
 				fi
@@ -238,7 +238,7 @@ if [ "$VENTOY" -eq 1 ]; then
 	sed -i "s|@GRUB_TITLE@|CYBERGRUB 2077|g" "Ventoy/themes/${THEME_NAME}/theme.txt"
 	cp -f "./ventoy.json" "Ventoy/ventoy.json" > /dev/null 2>&1
 	exit 0
-fi/
+fi
 
 # Check root
 printf "$LNG_ROOT_CHECK"
