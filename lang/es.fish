@@ -1,6 +1,6 @@
 #ES OUT MESSAGES
 # help
-set LNG_HELP "\033[1A\033[K║ SCRIPT DE INSTALACIÓN$(SPACE $OUT_LEN-22)║\n║$(SPACE $OUT_LEN)║\n║\033[0m\033[1m\033[1m\033[101m USO$(SPACE $OUT_LEN-4)\033[0m\033[1;31m║\n║\033[1;36m   sudo \$SHELL ./install.sh {COMANDO}\033[0m$(SPACE $OUT_LEN-37)\033[1;31m║\n║$(SPACE $OUT_LEN)║\n║\033[0m\033[1m\033[101m COMANDOS$(SPACE $OUT_LEN-9)\033[0m\033[1;31m║\n║\033[1;36m   -h, --help$(SPACE $OUT_LEN-13)\033[1;31m║\n║\033[1;91m      Mostrar este mensaje de ayuda$(SPACE $OUT_LEN-35)\033[1;31m║\n║\033[1;36m   -p, --ventoy$(SPACE $OUT_LEN-15)\033[1;31m║\n║\033[1;91m      Instalación para Ventoy$(SPACE $OUT_LEN-29)\033[1;31m║\n║\033[1;36m   -l, --list$(SPACE $OUT_LEN-13)\033[1;31m║\n║\033[1;91m      Listar los logos disponibles$(SPACE $OUT_LEN-34)\033[1;31m║\n║\033[1;36m   -L, --logo {LOGO}$(SPACE $OUT_LEN-20)\033[1;31m║\n║\033[1;91m      Especificar un logo a usar (por defecto 'samurai')$(SPACE $OUT_LEN-56)\033[1;31m║\n║\033[1;36m   -x0.5, -x1.3, -x2, {RES.}x{RES.}$(SPACE $OUT_LEN-35)\033[1;31m║\n║\033[1;91m      Forzar escala o resolución directa (ej. 2560x1440)$(SPACE $OUT_LEN-56)\033[1;31m║\n$(MARGIN ╚ ┘)\n"
+set LNG_HELP "\033[1A\033[K║ SCRIPT DE INSTALACIÓN$(SPACE $OUT_LEN-22)║\n║$(SPACE $OUT_LEN)║\n║\033[0m\033[1m\033[1m\033[101m USO$(SPACE $OUT_LEN-4)\033[0m\033[1;31m║\n║\033[1;36m   sudo fish ./install.fish {COMANDO}\033[0m$(SPACE $OUT_LEN-37)\033[1;31m║\n..."
 # list logos
 set LNG_LOGO_TITLE "\033[1A\033[K║ LOGOS DISPONIBLES$(SPACE $OUT_LEN-18)║\n"
 set LNG_ERR_LOGO "\033[1A\033[K\033[1;31m║\033[1;36m Logo no encontrado. Puedes listar los logos disponibles con \033[1;31m-l\033[1;36m o \033[1;31m--list\033[1;36m.\033[0m$(SPACE $OUT_LEN-73)\033[1;31m║\n$(MARGIN ╚ ┘)\n"
@@ -10,7 +10,7 @@ set LNG_LOGO_FAIL "\033[2A\033[K║ OCURRIÓ UN ERROR MIENTRAS SE COPIABA EL LOG
 set LNG_LOGO_OK "\033[2A\033[K║ LOGO COPIADO$(SPACE $OUT_LEN-13)║\n$(MARGIN ╚ ┘)\n"
 # check running as root
 set LNG_ROOT_CHECK "\033[1;31m\033[1A\033[K║ VERIFICANDO ROOT...$(SPACE $OUT_LEN-20)║\n$(MARGIN ╚ ┘)\n"
-set LNG_ROOT_FAIL "\033[2A\033[K║ ACCESO DENEGADO$(SPACE $OUT_LEN-16)║\n║     \033[1;36mEjectuta este script como administrador [sudo].\033[1;31m$(SPACE $OUT_LEN-52)║\n$(MARGIN ╚ ┘)\033[0m\n"
+set LNG_ROOT_FAIL "\033[2A\033[K║ ACCESO DENEGADO$(SPACE $OUT_LEN-16)║\n║     \033[1;36mEjecuta este script como administrador [sudo].\033[1;31m$(SPACE $OUT_LEN-51)║\n$(MARGIN ╚ ┘)\033[0m\n"
 set LNG_ROOT_OK "\033[2A\033[K║ ROOT OK$(SPACE $OUT_LEN-8)║\n$(MARGIN ╚ ┘)\n"
 # check if /boot/grub/themes exist
 set LNG_DIR_CHECK "\033[1A\033[K║ VERIFICANDO EL DIRECTORIO BOOT/THEMES...$(SPACE $OUT_LEN-41)║\n$(MARGIN ╚ ┘)\n"

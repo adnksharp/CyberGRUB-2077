@@ -10,7 +10,7 @@ LNG_LOGO_FAIL="\033[2A\033[K║ OCURRIÓ UN ERROR MIENTRAS SE COPIABA EL LOGO$(S
 LNG_LOGO_OK="\033[2A\033[K║ LOGO COPIADO$(SPACE $OUT_LEN-13)║\n$(MARGIN ╚ ┘)\n"
 # check running as root
 LNG_ROOT_CHECK="\033[1A\033[K║ VERIFICANDO ROOT...$(SPACE $OUT_LEN-20)║\n$(MARGIN ╚ ┘)\n"
-LNG_ROOT_FAIL="\033[2A\033[K║ ACCESO DENEGADO$(SPACE $OUT_LEN-16)║\n║     \033[1;36mEjectuta este script como administrador [sudo].\033[1;31m$(SPACE $OUT_LEN-52)║\n$(MARGIN ╚ ┘)\033[0m\n"
+LNG_ROOT_FAIL="\033[2A\033[K║ ACCESO DENEGADO$(SPACE $OUT_LEN-16)║\n║     \033[1;36mEjecuta este script como administrador [sudo].\033[1;31m$(SPACE $OUT_LEN-51)║\n$(MARGIN ╚ ┘)\033[0m\n"
 LNG_ROOT_OK="\033[2A\033[K║ ROOT OK$(SPACE $OUT_LEN-8)║\n$(MARGIN ╚ ┘)\n"
 # check if /boot/grub/themes exist
 LNG_DIR_CHECK="\033[1A\033[K║ VERIFICANDO EL DIRECTORIO BOOT/THEMES...$(SPACE $OUT_LEN-41)║\n$(MARGIN ╚ ┘)\n"
