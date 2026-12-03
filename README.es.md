@@ -1,33 +1,37 @@
 # CyberGRUB-2077
 
-![](./preview.png)
-
 Tema de GRUB inspirado en Cyberpunk 2077.
 
-<details>
-  <summary><h2>LOGOS</h2></summary>
-	
+<a href="README.md"><img src="https://img.shields.io/badge/ENGLISH-42e0e6?style=for-the-badge"/></a>
+<a href="README.es.md"><img src="https://img.shields.io/badge/ESPAÑOL-42e0e6?style=for-the-badge"/></a>
+<a href="README.pt.md"><img src="https://img.shields.io/badge/PORTUGUÊS-42e0e6?style=for-the-badge"/></a>
+<a href="README.ru.md"><img src="https://img.shields.io/badge/РУССКИЙ-42e0e6?style=for-the-badge"/></a>
+
+![](./preview.png)
+
+<details><summary><h2>LOGOS</h2></summary>
+
 |![4m](./img/logos/4m.png)|![alma](./img/logos/alma.png)|![alpine](./img/logos/alpine.png)|![antergos](./img/logos/antergos.png)|![antix](./img/logos/antix.png)|![arch](./img/logos/arch.png)|![bedrock](./img/logos/bedrock.png)|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4m | alma | alpine | antergos | antix | arch | bedrock | 
+| 4m | alma | alpine | antergos | antix | arch | bedrock |
 |![clear](./img/logos/clear.png)|![debian](./img/logos/debian.png)|![deepin](./img/logos/deepin.png)|![guix](./img/logos/guix.png)|![kali](./img/logos/kali.png)|![kaos](./img/logos/kaos.png)|![manjaro](./img/logos/manjaro.png)|
-|clear | debian | deepin | guix | kali | kaos | manjaro |
+| clear | debian | deepin | guix | kali | kaos | manjaro |
 |![elementary](./img/logos/elementary.png)|![endeavouros](./img/logos/endeavouros.png)|![endless](./img/logos/endless.png)|![fedora](./img/logos/fedora.png)|![feren](./img/logos/feren.png)|![garuda](./img/logos/garuda.png)|![gentoo](./img/logos/gentoo.png)|
 | elementary | endeavouros | endless | fedora | feren | garuda | gentoo |
 |![kubuntu](./img/logos/kubuntu.png)|![lfs](./img/logos/lfs.png)|![linux](./img/logos/linux.png)|![linuxmint](./img/logos/linuxmint.png)|![lite](./img/logos/lite.png)|![lubuntu](./img/logos/lubuntu.png)|![mabox](./img/logos/mabox.png)|
 | kubuntu | lfs | linux | linuxmint | lite | lubuntu | mabox |
 |![macosx](./img/logos/macosx.png)|![mageia](./img/logos/mageia.png)|![opensuse](./img/logos/opensuse.png)|![parrot](./img/logos/parrot.png)|![peppermint](./img/logos/peppermint.png)|![pop](./img/logos/pop.png)|![gnu](./img/logos/gnu.png)|
-| macos | mageia | opensuse | parrot | peppermint | pop | gnu |
+| macosx | mageia | opensuse | parrot | peppermint | pop | gnu |
 |![mate](./img/logos/mate.png)|![mx-linux](./img/logos/mx-linux.png)|![neon](./img/logos/neon.png)|![netrunner](./img/logos/netrunner.png)|![nixos](./img/logos/nixos.png)|![openmandriva](./img/logos/openmandriva.png)|![slackware](./img/logos/slackware.png)|
 | mate | mx-linux | neon | netrunner | nixos | openmandriva | slackware |
 |![puppy](./img/logos/puppy.png)|![q4os](./img/logos/q4os.png)|![qubes](./img/logos/qubes.png)|![raspios](./img/logos/raspios.png)|![reborn](./img/logos/reborn.png)|![redhat](./img/logos/redhat.png)|![rosa](./img/logos/rosa.png)|
-| puppy | q4os |  qubes| raspios | reborn | redhat | rosa |
+| puppy | q4os | qubes | raspios | reborn | redhat | rosa |
 |![knoppix](./img/logos/knoppix.png)|![septor](./img/logos/septor.png)|![xubuntu](./img/logos/xubuntu.png)|![zorin](./img/logos/zorin.png)|![freebsd](./img/logos/freebsd.png)|![solus](./img/logos/solus.png)|![cachyos](./img/logos/cachyos.png)|
 | knoppix | septor | xubuntu | zorin | freebsd | solus | cachyos |
 |![tails](./img/logos/tails.png)|![tinycore](./img/logos/tinycore.png)|![ubuntu](./img/logos/ubuntu.png)|![ubuntuDDE](./img/logos/ubuntuDDE.png)|![unity](./img/logos/unity.png)|![void](./img/logos/void.png)|![windows](./img/logos/windows.png)|
 | tails | tinycore | ubuntu | ubuntuDDE | unity | void | windows |
-|![apple](./img/logos/apple.png)|![bluestar](./img/logos/bluestar.png)|![arco](./img/logos/arco.png)|![centos](./img/logos/centos.png)|![cinnamon](./img/logos/cinnamon.png)|![bodhi](./img/logos/bodhi.png)|
-| apple | bluestar | arco | centos | cinnamon | bodhi |
+|![apple](./img/logos/apple.png)|![bluestar](./img/logos/bluestar.png)|![arco](./img/logos/arco.png)|![centos](./img/logos/centos.png)|![cinnamon](./img/logos/cinnamon.png)|![bodhi](./img/logos/bodhi.png)| |
+| apple | bluestar | arco | centos | cinnamon | bodhi | |
 |![delamain](./img/logos/delamain.png)|![netwatch](./img/logos/netwatch.png)|![maelstrom](./img/logos/maelstrom.png)|![arasaka](./img/logos/arasaka.png)|![militech](./img/logos/militech.png)|![kang-tao](./img/logos/kang-tao.png)|![trauma-team](./img/logos/trauma-team.png)|
 | delamain | netwatch | maelstrom | arasaka | militech | kang-tao | trauma-team |
 |![voodoo-boys](./img/logos/voodoo-boys.png)|![biotechnica](./img/logos/biotechnica.png)|![edgerunners](./img/logos/edgerunners.png)|![samurai](./img/logos/samurai.png)|![barghest](./img/logos/barghest.png)|![tyger-claws](./img/logos/tyger-claws.png)|![wraiths](./img/logos/wraiths.png)|
@@ -37,23 +41,13 @@ Tema de GRUB inspirado en Cyberpunk 2077.
 
 </details>
 
-<a href="README.md">
-    <img src="https://img.shields.io/badge/ENGLISH-white?style=for-the-badge"/>
-</a>
+## Instalación
 
-<a href="README.es.md">
-	<img src="https://img.shields.io/badge/ESPAÑOL-white?style=for-the-badge"/>
-</a>
+<details><summary><i>Para Ventoy</i></summary>
 
-<a href="README.pt.md">
-    <img src="https://img.shields.io/badge/PORTUGUÊS-white?style=for-the-badge"/>
-</a>
+### 0. Accede al directorio de Ventoy
 
-<a href="README.ru.md">
-    <img src="https://img.shields.io/badge/РУССКИЙ-white?style=for-the-badge"/>
-</a>
-
-## Instalación [LOCAL]
+</details>
 
 ### 1. Clona el repositorio
 
@@ -61,7 +55,7 @@ Tema de GRUB inspirado en Cyberpunk 2077.
 git clone https://github.com/adnksharp/CyberGRUB-2077
 ```
 
-### 2. Entra en la carpeta donde descargaste el repositorio
+### 2. Entra en la carpeta donde se descargó el repositorio
 
 ```shell
 cd CyberGRUB-2077
@@ -69,33 +63,48 @@ cd CyberGRUB-2077
 
 ### 3. Ejecuta el script de instalación como administrador
 
+<details><summary><i>Desde <code>bash</code>, <code>zsh</code>, <code>sh</code>, <code>ash</code>, <code>dash</code>:</i></summary>
+
+<details><summary><i>Para <code>Ventoy</code>:</i></summary>
+
+Ejecuta el script de instalación con `-p` o `--ventoy`
+
+```shell
+$SHELL ./install.sh -p
+```
+
+</details>
+
 ```shell
 sudo $SHELL ./install.sh
 ```
 
-> [!IMPORTANT]
-> En el caso de fish, es preferible utilizar `sudo fish ./install.fish`
+</details>
 
-<details>
-	<summary><h4>3.1 Opciones extra</h4></summary>
+<details><summary><i>Desde <code>fish</code>:</i></summary>
 
-Optionamente, puedes especificar un logo diferente usando las opciones `-L` o `--logo`:
+<details><summary><i>Para <code>Ventoy</code>:</i></summary>
 
-```shell
-sudo $SHELL ./install.sh -L <logo>
-```
-
-![](img/out-es.svg)
-
-Para ver la lista de logos disponibles  usa la opción `-l` o `--list`:
+Ejecuta el script de instalación con `-p` o `--ventoy`
 
 ```shell
-sudo $SHELL ./install.sh -l
+fish ./install.fish -p
 ```
 
-![](img/list-es.svg)
+</details>
 
-Para ver el mensaje de ayuda usa la opción `-h` o `--help`:
+```shell
+sudo fish ./install.fish
+```
+
+</details>
+
+### 4. Prueba tu nuevo tema
+
+
+## Opciones adicionales
+
+Para ver el mensaje de ayuda, utiliza `-h` o `--help`:
 
 ```shell
 sudo $SHELL ./install.sh -h
@@ -103,33 +112,28 @@ sudo $SHELL ./install.sh -h
 
 ![](img/help-es.svg)
 
-</details>
-
-### 4. Prueba tu nuevo tema
-
-![](./preview.png)
-
-## Instalación [VENTOY]
-
-### 1. Accede al directorio de Ventoy
-
-### 2. Clona el repositorio
+Puedes definir una resolución específica (`<ANCHO>x<ALTO>`) para configurar `GRUB_GFXMODE` y seleccionar la escala adecuada automáticamente, o bien utilizar `-x0.5` (≤ 600p), `-x1` (≤ 1080p, valor predeterminado), `-x1.3` (≤ 1600p) o `-x2` (> 1600p) para forzar un diseño escalado:
 
 ```shell
-git clone https://github.com/adnksharp/CyberGRUB-2077
+sudo $SHELL ./install.sh -x2
 ```
-
-### 3. Accede a la carpeta donde descargaste el repositorio
 
 ```shell
-cd CyberGRUB-2077
+sudo $SHELL ./install.sh 800x600
 ```
 
-### 4. Ejecuta el script de instalación con `-p` o `--ventoy`
+Opcionalmente, puedes especificar un logotipo diferente utilizando las opciones `-L` o `--logo`:
 
 ```shell
-$SHELL ./install.sh -p
+sudo $SHELL ./install.sh -L <logo>
 ```
 
-> [!IMPORTANT]
-> En el caso de fish, es mejor usar `fish install.fish -p`
+![](img/out-es.svg)
+
+Para ver la lista de logotipos disponibles, utiliza `-l` o `--list`:
+
+```shell
+sudo $SHELL ./install.sh -l
+```
+
+![](img/list-es.svg)
