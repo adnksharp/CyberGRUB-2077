@@ -1,6 +1,6 @@
 #RUS OUT MESSAGES
 # help
-LNG_HELP="\033[1A\033[K║ СКРИПТ УСТАНОВКИ$(SPACE $OUT_LEN-17)║\n║$(SPACE $OUT_LEN)║\n║\033[1;31m Использование:$(SPACE $OUT_LEN-15)║\n║\033[1;36m   sudo \$SHELL <операция> [...]\033[0m$(SPACE $OUT_LEN-31)\033[1;31m║\n║$(SPACE $OUT_LEN)║\n║\033[1;31m Операции:$(SPACE $OUT_LEN-10)║\n║\033[1;36m   -h, --help: Показать это сообщение помощи$(SPACE $OUT_LEN-44)\033[1;31m║\n║\033[1;36m   -p, --ventoy: Установка для Ventoy$(SPACE $OUT_LEN-37)\033[1;31m║\n║\033[1;36m   -l, --list: Показать доступные логотипы$(SPACE $OUT_LEN-42)\033[1;31m║\n║\033[1;36m   -L, --logo <logo>: Указать логотип для использования$(SPACE $OUT_LEN-55)\033[1;31m║\n║\033[1;36m   По умолчанию будет использоваться логотип 'samurai', если не указан другой$(SPACE $OUT_LEN-77)\033[1;31m║\n$(MARGIN ╚ ┘)\n"
+LNG_HELP="\033[1A\033[K║ СКРИПТ УСТАНОВКИ$(SPACE $OUT_LEN-17)║\n║$(SPACE $OUT_LEN)║\n║\033[0m\033[1m\033[101m ИСПОЛЬЗОВАНИЕ$(SPACE $OUT_LEN-14)\033[0m\033[1;31m║\n║\033[1;36m   sudo \$SHELL ./install.sh {КОМАНДА}\033[0m$(SPACE $OUT_LEN-37)\033[1;31m║\n║$(SPACE $OUT_LEN)║\n║\033[0m\033[1m\033[101m КОМАНДЫ$(SPACE $OUT_LEN-8)\033[0m\033[1;31m║\n║\033[1;36m   -h, --help$(SPACE $OUT_LEN-13)\033[1;31m║\n║\033[1;91m      Показать это сообщение помощи$(SPACE $OUT_LEN-35)\033[1;31m║\n║\033[1;36m   -p, --ventoy$(SPACE $OUT_LEN-15)\033[1;31m║\n║\033[1;91m      Установка для Ventoy$(SPACE $OUT_LEN-26)\033[1;31m║\n║\033[1;36m   -l, --list$(SPACE $OUT_LEN-13)\033[1;31m║\n║\033[1;91m      Показать доступные логотипы$(SPACE $OUT_LEN-33)\033[1;31m║\n║\033[1;36m   -L, --logo {LOGO}$(SPACE $OUT_LEN-20)\033[1;31m║\n║\033[1;91m      Указать логотип (по умолчанию 'samurai')$(SPACE $OUT_LEN-46)\033[1;31m║\n║\033[1;36m   -x0.5, -x1.3, -x2, {RES.}x{RES.}$(SPACE $OUT_LEN-35)\033[1;31m║\n║\033[1;91m      Задать масштаб или разрешение (напр. 2560x1440)$(SPACE $OUT_LEN-53)\033[1;31m║\n$(MARGIN ╚ ┘)\n"
 # list logos
 LNG_LOGO_TITLE="\033[1A\033[K║ ДОСТУПНЫЕ ЛОГОТИПЫ$(SPACE $OUT_LEN-19)║\n"
 LNG_ERR_LOGO="\033[1A\033[K\033[1;31m║\033[1;36m Логотип не найден.\033[0m$(SPACE $OUT_LEN-19)\033[1;31m║\n║\033[1;36m  Вы можете просмотреть доступные логотипы с помощью \033[1;31m-l\033[1;36m или \033[1;31m--list\033[1;36m.\033[0m$(SPACE $OUT_LEN-67)\033[1;31m║\n$(MARGIN ╚ ┘)\n"
@@ -26,7 +26,7 @@ LNG_CP_FAIL="\033[2A\033[K║ ПРОИЗОШЛА ОШИБКА ВО ВРЕМЯ К
 LNG_CP_OK="\033[2A\033[K║ НОВАЯ ТЕМА СКОПИРОВАНА$(SPACE $OUT_LEN-23)║\n$(MARGIN ╚ ┘)\n"
 # edit grub
 LNG_EDIT_CHECK="\033[1A\033[K║ ИЗМЕНЕНИЕ КОНФИГУРАЦИИ GRUB...$(SPACE $OUT_LEN-31)║\n$(MARGIN ╚ ┘)\n"
-LNG_EDIT_OK="\033[2A\033[K║ КОНФИГУРАЦИЯ GRUB OБНОВЛЕНА$(SPACE $OUT_LEN-28)║\n$(MARGIN ╚ ┘)\n"
+LNG_EDIT_OK="\033[2A\033[K║ КОНФИГУРАЦИЯ GRUB ОБНОВЛЕНА$(SPACE $OUT_LEN-28)║\n$(MARGIN ╚ ┘)\n"
 # update grub
 LNG_UP_CHECK="\033[1A\033[K║ ОБНОВЛЕНИЕ ТЕМЫ...$(SPACE $OUT_LEN-19)║\n$(MARGIN ╚ ┘)\n"
 LNG_UP_FAIL="\033[2A\033[K║ НЕ УДАЛОСЬ ОБНОВИТЬ ТЕМУ$(SPACE $OUT_LEN-25)║\n$(MARGIN ╚ ┘)\n"
